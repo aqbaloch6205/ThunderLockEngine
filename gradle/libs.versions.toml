@@ -1,0 +1,14 @@
+[versions]
+agp = "9.5.0"
+coreKtx = "1.19.1"
+lyricon = "0.1.70"
+superLyricApi = "4.0"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+lyricon-subscriber = { group = "io.github.proify.lyricon", name = "subscriber", version.ref = "lyricon" }
+superlyric-api = { group = "com.github.HChenX", name = "SuperLyricApi", version.ref = "superLyricApi" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
