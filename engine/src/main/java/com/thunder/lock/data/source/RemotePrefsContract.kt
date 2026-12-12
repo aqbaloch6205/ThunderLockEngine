@@ -6,7 +6,7 @@ import androidx.core.net.toUri
 import java.io.File
 
 object RemotePrefsContract {
-    const val AUTHORITY = "com.thunder.lock.prefs"
+    const val AUTHORITY = "com.thunder.styles.lockprefs"
     const val MIRROR = "xmorph_remote"
     const val METHOD_READ = "read"
     const val VALUES = "values"

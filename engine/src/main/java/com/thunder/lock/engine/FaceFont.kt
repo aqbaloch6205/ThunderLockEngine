@@ -43,7 +43,7 @@ object FaceFont {
     private val flexFont: Font? by lazy {
         val context = fontContext ?: return@lazy null
         try {
-            Font.Builder(context.resources, context.resources.resId("font", "morph_roboto_flex").also { require(it != 0) }).build()
+            Font.Builder(ThunderFonts.flex() ?: return@lazy null).build()
         } catch (_: Exception) {
             null
         }
@@ -99,9 +99,9 @@ object FaceFont {
         val name = font.removePrefix(BundledFonts.SCHEME).substringBefore(AXES_SEPARATOR)
         synchronized(weightAxes) { weightAxes[name] }?.let { return it }
         val context = fontContext ?: return false
-        val id = BundledFonts.ids[name]?.let { context.resources.resId("font", it) }?.takeIf { it != 0 } ?: return false
+        val file = BundledFonts.ids[name]?.let { ThunderFonts.find(it) } ?: return false
         val found = try {
-            context.resources.openRawResource(id).use { FontAxes.hasWeight(it) }
+            file.inputStream().use { FontAxes.hasWeight(it) }
         } catch (_: Exception) {
             false
         }
@@ -184,7 +184,7 @@ object FaceFont {
         val spec = font.removePrefix(BundledFonts.SCHEME)
         val name = spec.substringBefore(AXES_SEPARATOR)
         val context = fontContext ?: return Typeface.create(Typeface.DEFAULT, weight, false)
-        val id = BundledFonts.ids[name]?.let { context.resources.resId("font", it) }?.takeIf { it != 0 } ?: return Typeface.create(Typeface.DEFAULT, weight, false)
+        val file = BundledFonts.ids[name]?.let { ThunderFonts.find(it) } ?: return Typeface.create(Typeface.DEFAULT, weight, false)
         val extras = spec.substringAfter(AXES_SEPARATOR, "")
             .split(AXIS_JOIN)
             .mapNotNull { pair ->
@@ -199,7 +199,7 @@ object FaceFont {
         }.joinToString(", ")
         return try {
             val base = synchronized(bundledBases) {
-                bundledBases.getOrPut(name) { Font.Builder(context.resources, id).build() }
+                bundledBases.getOrPut(name) { Font.Builder(file).build() }
             }
             val variant = try {
                 Font.Builder(base).setFontVariationSettings(settings).build()

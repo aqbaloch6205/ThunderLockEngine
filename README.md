@@ -15,11 +15,14 @@ public; everything else (and Kotlin) is repackaged into `com.thunder.lock.intern
 
 ## What changed vs XMorphClock
 - `host/hook/HookBus`: replaces libxposed. `hookAfter` / `intercept` register a handler under `<class>#<method>`.
-- No remote prefs: all values come from the Styles app provider (`RemotePrefsContract.AUTHORITY` =
-  `com.thunder.lock.prefs`, change to the Styles authority when the provider is added) and are read in
-  `ModulePrefs.pull`. Files (fonts, images, wallpaper frames) come from the same provider via `ModuleFiles`.
-- Resources are looked up BY NAME in the Styles app (`BuildConfig.APPLICATION_ID` = `com.thunder.styles`):
-  `font/morph_roboto_flex`, `font/font_<id>` (see `BundledFonts`), `string/data_*`, `string/fuzzy_*`, `string/words_*`.
+- No remote prefs: all values come from the Styles app provider (`content://com.thunder.styles.lockprefs`, class
+  `LockPrefsProvider`) and are read in `ModulePrefs.pull`; the app pings `.../changed` when a value changes.
+  Files (user fonts, images, wallpaper frames) come from the same provider via `ModuleFiles`.
+- Bundled fonts are NOT app resources: they are read from the ROM folder `/system/product/fonts/ThunderClock`
+  (`ThunderFonts`: matched by name, ignoring case/punctuation/suffix; default clock font = `morph_roboto_flex` or
+  `roboto_flex`). A missing font logs `Bundled font "x" not found` (tag ThunderLock) and falls back to the system font.
+- Phrases (`string/data_*`, `fuzzy_*`, `words_*`) are looked up BY NAME in the Styles app (`com.thunder.styles`).
+- Faces are the 86 JSON presets in the Styles app assets (`clock_faces`), read through the Styles package context.
 - Dropped: Compose UI, launcher module, Smartspacer card (slot stays empty), app-side stores/workers.
   They are Styles-app work.
 
