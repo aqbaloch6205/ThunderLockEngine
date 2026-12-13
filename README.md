@@ -80,3 +80,17 @@ before `return-object`; `around(String,Object,Object[]) Z`; `aroundInt(String,Ob
 | `android.app.WallpaperManager#setWallpaperZoomOut` | `after(key,p0,p1,Float)` | framework WallpaperManager |
 
 Hooks missing from the ROM only disable the matching adapter; the status report (`HookReporter`) lists which keys fired.
+
+## Debug log and kill switch
+`ThunderLog` writes `engine.log` (never throws, capped at 400 KB) in every process that reaches the engine. Each line has
+`[pid/process]`. Read it from recovery:
+- `/data/system/thunder_lock/engine.log` (system_server, early boot)
+- `/data/user/0/com.android.systemui/files/thunder_lock/engine.log` (SystemUI)
+- `/data/misc/thunder_lock/engine.log` (other processes)
+
+What it logs: `ThunderLock loaded` (the class was loaded in that process), the first hit of every hook key, engine start /
+failure with the stack trace, and one `step ok/FAILED` line per installer. If the file never appears the crash happens
+before the engine runs (dex or smali problem, not engine logic).
+
+Kill switch: create an empty file named `disable` in `/data/system/thunder_lock/`, `/data/misc/thunder_lock/` or the SystemUI
+folder above; the engine then does nothing in that process.

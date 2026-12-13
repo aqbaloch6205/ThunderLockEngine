@@ -40,7 +40,7 @@ object HookEnv {
     }
 
     fun log(message: String, throwable: Throwable? = null) {
-        if (throwable == null) Log.i(TAG, message) else Log.e(TAG, message, throwable)
+        com.thunder.lock.ThunderLog.d(message, throwable)
         HookReporter.log(message, throwable)
     }
 }

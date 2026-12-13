@@ -25,18 +25,28 @@ object SystemUiModule {
     fun start() {
         if (started) return
         started = true
-        HookReporter.framework("Thunder lock engine (static hooks)")
-        ModulePrefs.init()
-        FaceImages.init(RemoteImages::load)
-        FaceFont.setUserFonts(RemoteFonts::open)
-        WallpaperCapture.install()
-        ScrimTracker.install()
-        SignalSources.installSupported()
-        StockSmartspace.install()
-        RomClockGuard.install()
-        NotificationCounter.install()
-        ClockController.init()
-        ClockAdapters.installSupported(ClockHost())
-        HookReporter.start()
+        step("framework") { HookReporter.framework("Thunder lock engine (static hooks)") }
+        step("ModulePrefs.init") { ModulePrefs.init() }
+        step("FaceImages.init") { FaceImages.init(RemoteImages::load) }
+        step("FaceFont.setUserFonts") { FaceFont.setUserFonts(RemoteFonts::open) }
+        step("WallpaperCapture") { WallpaperCapture.install() }
+        step("ScrimTracker") { ScrimTracker.install() }
+        step("SignalSources") { SignalSources.installSupported() }
+        step("StockSmartspace") { StockSmartspace.install() }
+        step("RomClockGuard") { RomClockGuard.install() }
+        step("NotificationCounter") { NotificationCounter.install() }
+        step("ClockController.init") { ClockController.init() }
+        step("ClockAdapters") { ClockAdapters.installSupported(ClockHost()) }
+        step("HookReporter.start") { HookReporter.start() }
+    }
+
+    /** One failing installer must not stop the others, and every step leaves a line in the engine log. */
+    private fun step(name: String, block: () -> Unit) {
+        try {
+            block()
+            com.thunder.lock.ThunderLog.d("step ok: $name")
+        } catch (throwable: Throwable) {
+            com.thunder.lock.ThunderLog.d("step FAILED: $name", throwable)
+        }
     }
 }
