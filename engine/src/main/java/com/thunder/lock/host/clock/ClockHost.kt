@@ -5,7 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.isVisible
+import com.thunder.lock.compat.isVisible
 import com.thunder.lock.BuildConfig
 import com.thunder.lock.data.mapper.ClockFaceJsonMapper
 import com.thunder.lock.data.source.ClockFaces

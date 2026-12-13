@@ -4,8 +4,8 @@ import android.annotation.SuppressLint
 import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.isGone
-import androidx.core.view.isVisible
+import com.thunder.lock.compat.isGone
+import com.thunder.lock.compat.isVisible
 import com.thunder.lock.host.clock.ClockHost
 import com.thunder.lock.host.clock.DepthLayer
 import com.thunder.lock.host.hook.HookEnv

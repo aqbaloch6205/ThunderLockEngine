@@ -8,7 +8,7 @@ import android.graphics.RectF
 import android.graphics.RuntimeShader
 import android.graphics.Shader
 import android.os.Build
-import androidx.annotation.RequiresApi
+import com.thunder.lock.compat.RequiresApi
 import kotlin.math.min
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)

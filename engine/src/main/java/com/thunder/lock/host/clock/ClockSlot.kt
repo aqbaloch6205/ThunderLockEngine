@@ -9,8 +9,8 @@ import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.widget.FrameLayout
-import androidx.core.view.isEmpty
-import androidx.core.view.isNotEmpty
+import com.thunder.lock.compat.isEmpty
+import com.thunder.lock.compat.isNotEmpty
 import com.thunder.lock.domain.model.ClockFrame
 import com.thunder.lock.host.report.HookReporter
 import com.thunder.lock.host.signal.ClockSignals

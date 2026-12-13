@@ -16,7 +16,7 @@ import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
-import androidx.core.view.isVisible
+import com.thunder.lock.compat.isVisible
 import com.thunder.lock.domain.model.ClockFace
 import com.thunder.lock.domain.model.FaceData
 import com.thunder.lock.engine.ClockFaceView

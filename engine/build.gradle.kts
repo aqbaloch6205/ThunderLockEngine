@@ -21,8 +21,5 @@ android {
     }
 }
 
-dependencies {
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.lyricon.subscriber)
-    implementation(libs.superlyric.api)
-}
+// No dependencies on purpose: the dex is dropped into framework.jar, and any bundled library
+// (androidx, ...) would shadow the copy SystemUI and every app ship. Same as ThunderGlassEngine.

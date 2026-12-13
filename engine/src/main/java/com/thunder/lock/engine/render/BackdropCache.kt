@@ -1,7 +1,7 @@
 package com.thunder.lock.engine.render
 
 import android.graphics.Bitmap
-import androidx.core.graphics.scale
+import com.thunder.lock.compat.scale
 import java.util.WeakHashMap
 import kotlin.math.max
 import kotlin.math.min

@@ -11,7 +11,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.UserManager
-import androidx.core.content.ContextCompat
+import com.thunder.lock.compat.ContextCompat
 import com.thunder.lock.data.mapper.CalendarJsonMapper
 import com.thunder.lock.data.mapper.LyricsTuningJsonMapper
 import com.thunder.lock.data.mapper.WeatherJsonMapper

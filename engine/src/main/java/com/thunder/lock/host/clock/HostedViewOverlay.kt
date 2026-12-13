@@ -11,7 +11,7 @@ import android.util.SizeF
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import androidx.core.view.isInvisible
+import com.thunder.lock.compat.isInvisible
 import com.thunder.lock.engine.ClockFaceView
 import com.thunder.lock.engine.HostedFrame
 import kotlin.math.abs

@@ -19,7 +19,7 @@ import android.os.SystemClock
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
 import android.text.format.DateFormat
-import androidx.core.content.ContextCompat
+import com.thunder.lock.compat.ContextCompat
 import com.thunder.lock.BuildConfig
 import com.thunder.lock.data.source.FaceDataContract
 import com.thunder.lock.domain.model.ClockFace

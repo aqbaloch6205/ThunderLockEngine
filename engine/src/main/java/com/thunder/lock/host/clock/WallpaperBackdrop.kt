@@ -19,10 +19,10 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.view.WindowManager
-import androidx.core.content.ContextCompat
-import androidx.core.graphics.ColorUtils
-import androidx.core.graphics.drawable.toBitmap
-import androidx.core.graphics.scale
+import com.thunder.lock.compat.ContextCompat
+import com.thunder.lock.compat.ColorUtils
+import com.thunder.lock.compat.toBitmap
+import com.thunder.lock.compat.scale
 import com.thunder.lock.BuildConfig
 import com.thunder.lock.data.source.WallpaperContract
 import com.thunder.lock.engine.ClockFaceView

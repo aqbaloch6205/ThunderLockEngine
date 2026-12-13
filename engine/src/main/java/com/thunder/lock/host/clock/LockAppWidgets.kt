@@ -13,8 +13,8 @@ import android.content.IntentSender
 import android.content.SharedPreferences
 import android.os.SystemClock
 import android.os.UserManager
-import androidx.core.content.ContextCompat
-import androidx.core.content.edit
+import com.thunder.lock.compat.ContextCompat
+import com.thunder.lock.compat.edit
 import com.thunder.lock.BuildConfig
 import com.thunder.lock.data.source.AppWidgetContract
 import com.thunder.lock.domain.model.AppWidgetRef

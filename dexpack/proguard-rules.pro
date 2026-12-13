@@ -11,5 +11,3 @@
 -renamesourcefileattribute SourceFile
 -dontwarn kotlin.**
 -dontwarn android.os.ServiceManager
--dontwarn com.hchen.**
--dontwarn io.github.proify.**

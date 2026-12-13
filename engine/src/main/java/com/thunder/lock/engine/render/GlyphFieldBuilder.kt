@@ -8,8 +8,8 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
 import android.os.Build
-import androidx.annotation.RequiresApi
-import androidx.core.graphics.createBitmap
+import com.thunder.lock.compat.RequiresApi
+import com.thunder.lock.compat.createBitmap
 import java.nio.ByteBuffer
 import kotlin.math.ceil
 import kotlin.math.max

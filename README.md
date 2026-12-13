@@ -98,8 +98,13 @@ folder above; the engine then does nothing in that process.
 ## Dex must contain only com.thunder.lock.*
 
 The dex is dropped into framework.jar, so any class that is not renamed would shadow the copy
-SystemUI (or any app) has. v4 shipped `androidx.core.app.CoreComponentFactory` (kept by an
-aapt rule generated from androidx.core's manifest) and SystemUI crash-looped with
-`NoSuchMethodError: checkCompatWrapper`. dexpack's manifest now removes `appComponentFactory`,
-and the CI "Gate" step fails the build if the dex holds any class outside `com.thunder.lock`.
-If the gate fails, add the listed class's keep source to the problem list and fix it before flashing.
+SystemUI (or any app) has. v4 bundled androidx and SystemUI crash-looped with
+`NoSuchMethodError: checkCompatWrapper` (androidx.core.app.CoreComponentFactory).
+
+So the engine has **no dependencies** (like ThunderGlassEngine). The few androidx.core helpers it
+used live in `com.thunder.lock.compat`. Lyricon / SuperLyric bridges are stubs for now; lyrics
+fall back to pinned and online sources. To bring them back, vendor their sources under
+`com.thunder.lock` (never as a library dependency).
+
+CI "Gate" fails the build if any class is left outside `com.thunder.lock`. Never flash a dex from
+a run where the gate failed.

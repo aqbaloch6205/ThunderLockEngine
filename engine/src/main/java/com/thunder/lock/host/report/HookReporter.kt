@@ -11,7 +11,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Process
 import android.os.SystemClock
-import androidx.core.content.ContextCompat
+import com.thunder.lock.compat.ContextCompat
 import com.thunder.lock.BuildConfig
 import com.thunder.lock.data.mapper.HookReportJsonMapper
 import com.thunder.lock.data.mapper.LauncherReportJsonMapper

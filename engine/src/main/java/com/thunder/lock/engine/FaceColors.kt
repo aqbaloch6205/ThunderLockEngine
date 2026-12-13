@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.Color
-import androidx.core.graphics.toColorInt
+import com.thunder.lock.compat.toColorInt
 import com.thunder.lock.domain.model.FaceGradient
 
 object FaceColors {

@@ -15,7 +15,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.view.WindowManager
 import android.window.SurfaceSyncGroup
-import androidx.core.content.ContextCompat
+import com.thunder.lock.compat.ContextCompat
 import com.thunder.lock.host.clock.ClockController
 import com.thunder.lock.host.clock.ClockHost
 import com.thunder.lock.host.hook.HookEnv

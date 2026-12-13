@@ -13,8 +13,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.view.KeyEvent
-import androidx.core.graphics.scale
-import androidx.core.net.toUri
+import com.thunder.lock.compat.scale
+import com.thunder.lock.compat.toUri
 import com.thunder.lock.domain.model.FaceData
 import com.thunder.lock.domain.model.FaceTile
 import com.thunder.lock.domain.model.MediaAction

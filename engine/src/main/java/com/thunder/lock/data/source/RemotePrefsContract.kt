@@ -2,7 +2,7 @@ package com.thunder.lock.data.source
 
 import android.content.Context
 import android.net.Uri
-import androidx.core.net.toUri
+import com.thunder.lock.compat.toUri
 import java.io.File
 
 object RemotePrefsContract {

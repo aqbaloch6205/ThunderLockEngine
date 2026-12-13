@@ -7,7 +7,7 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import androidx.core.content.edit
+import com.thunder.lock.compat.edit
 import com.thunder.lock.host.hook.HookEnv
 import com.thunder.lock.host.hook.HostApplication
 import com.thunder.lock.host.prefs.ModulePrefs

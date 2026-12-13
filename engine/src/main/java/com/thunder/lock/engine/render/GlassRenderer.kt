@@ -11,8 +11,8 @@ import android.graphics.RectF
 import android.graphics.RuntimeShader
 import android.graphics.Shader
 import android.os.Build
-import androidx.annotation.RequiresApi
-import androidx.core.graphics.createBitmap
+import com.thunder.lock.compat.RequiresApi
+import com.thunder.lock.compat.createBitmap
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt

@@ -18,10 +18,10 @@ import android.os.Handler
 import android.os.Looper
 import android.view.SurfaceHolder
 import android.view.WindowManager
-import androidx.core.content.ContextCompat
-import androidx.core.graphics.createBitmap
-import androidx.core.graphics.get
-import androidx.core.net.toUri
+import com.thunder.lock.compat.ContextCompat
+import com.thunder.lock.compat.createBitmap
+import com.thunder.lock.compat.get
+import com.thunder.lock.compat.toUri
 import com.thunder.lock.BuildConfig
 import com.thunder.lock.data.source.WallpaperContract
 import com.thunder.lock.host.home.HomeBackdrop

@@ -12,8 +12,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
-import androidx.core.content.ContextCompat
-import androidx.core.content.IntentCompat
+import com.thunder.lock.compat.ContextCompat
+import com.thunder.lock.compat.IntentCompat
 import com.thunder.lock.domain.model.BluetoothBattery
 import com.thunder.lock.host.hook.HookEnv
 import java.lang.reflect.Method
