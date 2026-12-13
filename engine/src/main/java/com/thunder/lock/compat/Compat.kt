@@ -15,6 +15,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.os.Handler
 import android.view.View
 import android.view.ViewGroup
 
@@ -31,6 +32,15 @@ object ContextCompat {
 
     fun registerReceiver(context: Context, receiver: BroadcastReceiver?, filter: IntentFilter, flags: Int): Intent? =
         context.registerReceiver(receiver, filter, flags)
+
+    fun registerReceiver(
+        context: Context,
+        receiver: BroadcastReceiver?,
+        filter: IntentFilter,
+        broadcastPermission: String?,
+        scheduler: Handler?,
+        flags: Int,
+    ): Intent? = context.registerReceiver(receiver, filter, broadcastPermission, scheduler, flags)
 }
 
 object IntentCompat {
