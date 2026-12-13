@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="ThunderLockDexPack" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      androidx.core declares android:appComponentFactory="androidx.core.app.CoreComponentFactory".
+      aapt turns that into "-keep class androidx.core.app.CoreComponentFactory", so R8 could not
+      rename it and a second copy ended up in framework.jar, shadowing SystemUI's own copy
+      (NoSuchMethodError: checkCompatWrapper -> SystemUI crash loop). Remove the attribute so
+      nothing outside com.thunder.lock.* is kept.
+    -->
+    <application
+        android:label="ThunderLockDexPack"
+        tools:remove="android:appComponentFactory" />
 </manifest>

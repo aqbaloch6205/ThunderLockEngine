@@ -40,6 +40,19 @@ jobs:
           echo "--- kotlin.* classes left in the open (should be none) ---"
           "$bt/dexdump" -f out/classes.dex | grep -E "Class descriptor.*'Lkotlin/" || echo "none"
 
+      - name: Gate - no foreign classes in the dex
+        run: |
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/dexdump" -f out/classes.dex | grep "Class descriptor" | sed "s/.*: *//" | sort -u > out/classes.txt
+          echo "total classes: $(wc -l < out/classes.txt)"
+          bad=$(grep -v "^'Lcom/thunder/lock/" out/classes.txt || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Dex has classes outside com.thunder.lock.* - they would shadow SystemUI/framework copies:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: every class is under com.thunder.lock"
+
       - uses: actions/upload-artifact@v4
         with:
           name: thunder-lock-engine-dex

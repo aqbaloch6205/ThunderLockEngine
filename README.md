@@ -94,3 +94,12 @@ before the engine runs (dex or smali problem, not engine logic).
 
 Kill switch: create an empty file named `disable` in `/data/system/thunder_lock/`, `/data/misc/thunder_lock/` or the SystemUI
 folder above; the engine then does nothing in that process.
+
+## Dex must contain only com.thunder.lock.*
+
+The dex is dropped into framework.jar, so any class that is not renamed would shadow the copy
+SystemUI (or any app) has. v4 shipped `androidx.core.app.CoreComponentFactory` (kept by an
+aapt rule generated from androidx.core's manifest) and SystemUI crash-looped with
+`NoSuchMethodError: checkCompatWrapper`. dexpack's manifest now removes `appComponentFactory`,
+and the CI "Gate" step fails the build if the dex holds any class outside `com.thunder.lock`.
+If the gate fails, add the listed class's keep source to the problem list and fix it before flashing.
