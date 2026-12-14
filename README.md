@@ -23,6 +23,7 @@ public; everything else (and Kotlin) is repackaged into `com.thunder.lock.intern
   `roboto_flex`). A missing font logs `Bundled font "x" not found` (tag ThunderLock) and falls back to the system font.
 - Phrases (`string/data_*`, `fuzzy_*`, `words_*`) are looked up BY NAME in Thunder Lock Styles (`com.thunder.lockstyles`).
 - Faces are the 86 JSON presets in the Thunder Lock Styles assets (`clock_faces`), read through its package context.
+- Home clock widget: `com.thunder.lockstyles.data.source.HomeClockWidgetProvider` (Thunder Lock Styles).
 - Dropped: Compose UI, launcher module, Smartspacer card (slot stays empty), app-side stores/workers.
   They live in Thunder Lock Styles.
 
